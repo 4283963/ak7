@@ -1,0 +1,8 @@
+[2026-05-27 03:20:00]	user=special_user1	action=login	ip=192.168.1.100
+[2026-05-27 03:21:00]  user=special_user2  action=login  ip=192.168.1.100
+2026-05-27 03:22:00 user: special_user3 action: login ip: 192.168.1.100
+2026-05-27 03:23:00 username=special_user4 event=login dst_ip=192.168.1.100
+2026-05-27T03:24:00 operator=special_user5 operation=login target_ip=192.168.1.100
+[2026-05-27 03:25:00]	user=special_user6		action=login		ip=192.168.1.100
+[2026-05-27 14:00:00] user=test_user action=file_access ip=192.168.1.200
+2026-05-27 14:30:00 user: test_user2 action: logout ip: 192.168.1.150

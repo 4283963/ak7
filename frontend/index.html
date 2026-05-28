@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业内网安全审计系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="title-section">
+                <h1 class="main-title">企业内网安全审计系统</h1>
+                <p class="subtitle">资产关系拓扑分析平台</p>
+            </div>
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">总节点数</span>
+                    <span class="stat-value" id="totalNodes">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">总连线数</span>
+                    <span class="stat-value" id="totalLinks">0</span>
+                </div>
+                <div class="stat-card danger">
+                    <span class="stat-label">危险节点</span>
+                    <span class="stat-value" id="riskyNodes">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">更新时间</span>
+                    <span class="stat-value small" id="updateTime">--</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="panel">
+                    <h3 class="panel-title">图例说明</h3>
+                    <div class="legend-item">
+                        <span class="legend-dot user"></span>
+                        <span>用户节点</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot ip"></span>
+                        <span>IP节点</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot extreme"></span>
+                        <span>极度危险</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">操作控制</h3>
+                    <button class="btn btn-primary" id="refreshBtn">刷新数据</button>
+                    <button class="btn btn-secondary" id="resetLayoutBtn">重置布局</button>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">筛选显示</h3>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="showUsers" checked>
+                        <span>显示用户节点</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="showIPs" checked>
+                        <span>显示IP节点</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="showRiskOnly">
+                        <span>仅显示危险节点</span>
+                    </label>
+                </div>
+
+                <div class="panel" id="detailPanel" style="display:none;">
+                    <h3 class="panel-title">节点详情</h3>
+                    <div class="detail-content" id="detailContent"></div>
+                </div>
+
+                <div class="panel alert-panel" id="alertPanel" style="display:none;">
+                    <h3 class="panel-title danger">安全警告</h3>
+                    <div class="alert-content" id="alertContent"></div>
+                </div>
+
+                <div class="panel ranking-panel">
+                    <h3 class="panel-title warning">作恶排行榜</h3>
+                    <div class="ranking-list" id="rankingList">
+                        <div class="ranking-empty">暂无数据</div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="chart-wrapper">
+                <div class="chart-container">
+                    <div id="topologyChart"></div>
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>正在加载拓扑数据...</p>
+                    </div>
+                    <div class="error" id="errorMsg" style="display:none;">
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>安全审计系统 v1.0 | 内网专用 | 数据实时更新</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

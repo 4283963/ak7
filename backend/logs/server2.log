@@ -1,0 +1,15 @@
+[2026-05-27 02:30:15] user=ops01 action=login ip=192.168.1.50 status=success
+[2026-05-27 02:45:22] user=ops02 action=login ip=192.168.1.50 status=success
+[2026-05-27 03:00:05] user=hacker01 action=login ip=192.168.1.100 status=success
+[2026-05-27 03:02:18] user=hacker02 action=login ip=192.168.1.100 status=success
+[2026-05-27 03:05:33] user=hacker03 action=login ip=192.168.1.100 status=success
+[2026-05-27 03:08:44] user=hacker04 action=login ip=192.168.1.100 status=success
+[2026-05-27 04:00:00] user=monitor action=login ip=192.168.1.200 status=success
+[2026-05-27 04:15:22] user=monitor action=file_access ip=192.168.1.200 file=/proc/stat
+[2026-05-27 09:00:00] user=dev01 action=login ip=192.168.1.50 status=success
+[2026-05-27 09:30:11] user=dev02 action=login ip=192.168.1.50 status=success
+[2026-05-27 10:00:00] user=dev01 action=file_access ip=192.168.1.50 file=/opt/app/config.yaml
+[2026-05-27 12:00:00] user=dev01 action=logout ip=192.168.1.50 status=success
+[2026-05-27 16:00:00] user=security action=login ip=192.168.1.150 status=success
+[2026-05-27 16:30:22] user=security action=file_access ip=192.168.1.150 file=/etc/shadow
+[2026-05-27 17:00:00] user=security action=logout ip=192.168.1.150 status=success
